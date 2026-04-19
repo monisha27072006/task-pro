@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTask Pro - Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="admin-container">
+        <nav class="admin-sidebar">
+            <div class="admin-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>Admin Panel</span>
+            </div>
+            <div class="admin-menu">
+                <a href="#" class="admin-menu-item active" data-page="dashboard">
+                    <i class="fas fa-dashboard"></i><span>Dashboard</span>
+                </a>
+                <a href="#" class="admin-menu-item" data-page="users">
+                    <i class="fas fa-users"></i><span>User Management</span>
+                </a>
+                <a href="#" class="admin-menu-item" data-page="logs">
+                    <i class="fas fa-history"></i><span>Activity Logs</span>
+                </a>
+            </div>
+            <div class="admin-footer">
+                <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Back to App</a>
+                <button class="btn-logout" id="adminLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </nav>
+
+        <main class="admin-main">
+            <header class="admin-header">
+                <div class="header-title">
+                    <h1 id="pageTitle">Admin Dashboard</h1>
+                    <p id="currentDateTime"></p>
+                </div>
+                <div class="admin-profile">
+                    <div class="admin-info">
+                        <span id="adminName">Admin</span>
+                        <span class="admin-badge">Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="admin-page active" id="dashboard-page">
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-users"></i></div><div class="stat-info"><h3>Total Users</h3><p class="stat-value" id="totalUsers">0</p></div></div>
+                    <div class="stat-card"><div class="stat-icon green"><i class="fas fa-user-check"></i></div><div class="stat-info"><h3>Active Users</h3><p class="stat-value" id="activeUsers">0</p></div></div>
+                    <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-tasks"></i></div><div class="stat-info"><h3>Total Tasks</h3><p class="stat-value" id="adminTotalTasks">0</p></div></div>
+                    <div class="stat-card"><div class="stat-icon red"><i class="fas fa-exclamation-circle"></i></div><div class="stat-info"><h3>Inactive Users</h3><p class="stat-value" id="inactiveUsers">0</p></div></div>
+                </div>
+
+                <div class="admin-charts">
+                    <div class="chart-card"><h3>User Growth</h3><canvas id="userGrowthChart"></canvas></div>
+                    <div class="chart-card"><h3>Task Completion</h3><canvas id="taskCompletionChart"></canvas></div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list" id="adminActivityList"></div>
+                </div>
+            </div>
+
+            <div class="admin-page" id="users-page">
+                <div class="page-header">
+                    <h2>User Management</h2>
+                    <input type="text" placeholder="Search users..." id="userSearchInput" class="search-input">
+                </div>
+                <div class="table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>User</th><th>Email</th><th>Role</th><th>Status</th><th>Tasks</th><th>Joined</th><th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="admin-page" id="logs-page">
+                <div class="page-header"><h2>Activity Logs</h2></div>
+                <div class="logs-container">
+                    <table class="logs-table">
+                        <thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Details</th><th>Status</th></tr></thead>
+                        <tbody id="logsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="js/admin.js"></script>
+</body>
+</html>

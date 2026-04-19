@@ -1,0 +1,583 @@
+/* Dashboard Specific Styles */
+
+/* Page Header */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.page-header h2 {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+/* Task Filters */
+.task-filters {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.filter-group {
+    display: flex;
+    gap: 8px;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.filter-btn:hover {
+    background: var(--bg-primary);
+    color: var(--primary-color);
+}
+
+.filter-btn.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.search-group {
+    display: flex;
+    gap: 12px;
+}
+
+.search-group input,
+.search-group select {
+    padding: 10px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+/* Tasks Container */
+.tasks-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Calendar Styles */
+.calendar-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.calendar-controls button {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.calendar-controls button:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+#currentMonth {
+    font-weight: 600;
+    min-width: 150px;
+    text-align: center;
+}
+
+/* Calendar Grid */
+.calendar {
+    background: var(--bg-card);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: var(--bg-primary);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.calendar-weekday {
+    text-align: center;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: var(--border-color);
+}
+
+.calendar-day-cell {
+    background: var(--bg-card);
+    min-height: 120px;
+    padding: 8px;
+    transition: var(--transition);
+}
+
+.calendar-day-cell:hover {
+    background: var(--bg-primary);
+}
+
+.calendar-day-cell.other-month {
+    opacity: 0.5;
+}
+
+.calendar-day-cell.today {
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.day-number {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.day-tasks {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.day-task {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    background: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.day-task:hover {
+    transform: translateX(2px);
+}
+
+.day-task.overdue {
+    background: var(--danger-color);
+}
+
+.day-task.completed {
+    background: var(--success-color);
+    opacity: 0.7;
+}
+
+/* Analytics Detailed */
+.analytics-detailed {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.analytics-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.summary-card {
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.summary-card h4 {
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+}
+
+.score-circle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.score-circle canvas {
+    max-width: 200px;
+}
+
+.performance-trends {
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.performance-trends h3 {
+    margin-bottom: 16px;
+}
+
+/* Reports Styles */
+.reports-container {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 24px;
+}
+
+.report-options {
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    height: fit-content;
+}
+
+.report-options h3 {
+    margin-bottom: 20px;
+}
+
+.report-preview {
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.preview-content {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 16px;
+    min-height: 400px;
+}
+
+.report-history {
+    grid-column: span 2;
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.reports-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.report-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: var(--bg-primary);
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.report-item:hover {
+    background: var(--bg-secondary);
+    box-shadow: var(--shadow-sm);
+}
+
+.report-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.report-info i {
+    font-size: 24px;
+    color: var(--danger-color);
+}
+
+.report-details h4 {
+    margin-bottom: 4px;
+}
+
+.report-details p {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.report-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Focus Mode Styles */
+.focus-stats {
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.sessions-count {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 16px 0;
+}
+
+.sessions-count span {
+    color: var(--primary-color);
+    font-size: 48px;
+}
+
+.focus-points {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    color: var(--warning-color);
+}
+
+.focus-history {
+    grid-column: span 2;
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.sessions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.session-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: var(--bg-primary);
+    border-radius: 8px;
+}
+
+/* Recent Tasks Section */
+.recent-tasks-section {
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Badges Grid */
+.achievements-stats {
+    margin-bottom: 32px;
+}
+
+.achievement-progress {
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.badge-count {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 12px 0;
+}
+
+.badge-count span:first-child {
+    color: var(--primary-color);
+    font-size: 36px;
+}
+
+/* File Preview Modal */
+.preview-container {
+    text-align: center;
+    padding: 20px;
+}
+
+.preview-container img {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 12px;
+}
+
+.preview-container iframe {
+    width: 100%;
+    height: 70vh;
+    border: none;
+    border-radius: 12px;
+}
+
+.preview-container .file-info {
+    text-align: left;
+    margin-top: 20px;
+}
+
+/* Storage Info */
+.storage-info {
+    margin-bottom: 24px;
+}
+
+.storage-info h4 {
+    margin-bottom: 12px;
+}
+
+/* Loading States */
+.skeleton {
+    background: linear-gradient(90deg, var(--bg-primary) 25%, var(--border-color) 50%, var(--bg-primary) 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.skeleton-text {
+    height: 16px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.skeleton-card {
+    height: 100px;
+    border-radius: 12px;
+}
+
+/* Empty States */
+.empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--text-muted);
+}
+
+.empty-state i {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty-state h4 {
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+}
+
+/* Print Styles */
+@media print {
+    .sidebar,
+    .top-navbar,
+    .btn-primary,
+    .modal,
+    .task-actions,
+    .calendar-controls,
+    .filter-group,
+    .search-group {
+        display: none !important;
+    }
+    
+    .main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+    
+    .content-container {
+        padding: 20px !important;
+    }
+    
+    .analytics-card,
+    .chart-card,
+    .calendar-container {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+    
+    .progress-bar {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.task-item {
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.badge-card {
+    animation: scaleIn 0.3s ease;
+}
+
+/* Hover Effects */
+.analytics-card:hover .card-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.menu-item:hover i {
+    transform: translateX(4px);
+}
+
+.btn-primary:hover i {
+    transform: rotate(360deg);
+    transition: transform 0.5s ease;
+}
+
+/* Gradient Animations */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.analytics-card.gradient-blue {
+    background: linear-gradient(135deg, #667eea, #764ba2, #667eea);
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Pro - Login</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .auth-card { background: white; border-radius: 24px; padding: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); max-width: 450px; width: 100%; }
+        .logo { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 28px; font-weight: 700; color: #6366f1; margin-bottom: 24px; }
+        h2 { font-size: 28px; margin-bottom: 8px; text-align: center; }
+        .subtitle { text-align: center; color: #6b7280; margin-bottom: 32px; }
+        .form-group { margin-bottom: 24px; }
+        .form-group label { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-weight: 500; color: #374151; }
+        .form-group input { width: 100%; padding: 14px 16px; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 15px; }
+        .form-group input:focus { outline: none; border-color: #6366f1; }
+        .password-wrapper { position: relative; }
+        .toggle-password { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #9ca3af; }
+        .form-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .checkbox-label { display: flex; align-items: center; gap: 8px; cursor: pointer; color: #6b7280; }
+        .forgot-link { color: #6366f1; text-decoration: none; font-weight: 500; cursor: pointer; }
+        .btn-primary { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 16px; cursor: pointer; width: 100%; }
+        .auth-footer { text-align: center; margin-top: 24px; padding-top: 24px; border-top: 1px solid #e5e7eb; color: #6b7280; }
+        .auth-footer a { color: #6366f1; text-decoration: none; font-weight: 600; }
+        .toast-container { position: fixed; bottom: 24px; right: 24px; }
+        .toast { background: white; border-radius: 12px; padding: 16px 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 12px; animation: slideIn 0.3s; }
+        .toast.success { border-left: 4px solid #10b981; }
+        .toast.error { border-left: 4px solid #ef4444; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; }
+        .modal.show { display: flex; }
+        .modal-content { background: white; border-radius: 20px; padding: 30px; max-width: 400px; width: 90%; }
+        .modal-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .close { font-size: 28px; cursor: pointer; color: #9ca3af; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-card">
+        <div class="logo"><i class="fas fa-bolt"></i><span>TaskFlow Pro</span></div>
+        <h2>Welcome Back! 👋</h2>
+        <p class="subtitle">Please login to your account</p>
+        <form id="loginForm">
+            <div class="form-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email" id="email" required placeholder="Enter your email"></div>
+            <div class="form-group"><label><i class="fas fa-lock"></i> Password</label><div class="password-wrapper"><input type="password" id="password" required placeholder="Enter your password"><button type="button" class="toggle-password"><i class="fas fa-eye"></i></button></div></div>
+            <div class="form-options"><label class="checkbox-label"><input type="checkbox" id="rememberMe"> Remember me</label><a class="forgot-link" id="forgotPasswordLink">Forgot Password?</a></div>
+            <button type="submit" class="btn-primary"><i class="fas fa-sign-in-alt"></i> Login</button>
+        </form>
+        <div class="auth-footer"><p>Don't have an account? <a href="register.html">Register here</a></p></div>
+    </div>
+
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>Reset Password</h3><span class="close">&times;</span></div>
+            <form id="forgotPasswordForm">
+                <div class="form-group"><label>Email</label><input type="email" id="resetEmail" required></div>
+                <div class="form-group"><label>New Password</label><input type="password" id="newPassword" required></div>
+                <div class="form-group"><label>Confirm</label><input type="password" id="confirmPassword" required></div>
+                <button type="submit" class="btn-primary">Update Password</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        if (!localStorage.getItem('registeredUsers')) localStorage.setItem('registeredUsers', JSON.stringify([]));
+        
+        document.querySelector('.toggle-password').addEventListener('click', function() {
+            const p = document.getElementById('password'); p.type = p.type === 'password' ? 'text' : 'password';
+            this.querySelector('i').classList.toggle('fa-eye'); this.querySelector('i').classList.toggle('fa-eye-slash');
+        });
+
+        const modal = document.getElementById('forgotPasswordModal');
+        document.getElementById('forgotPasswordLink').addEventListener('click', () => modal.classList.add('show'));
+        modal.querySelector('.close').addEventListener('click', () => modal.classList.remove('show'));
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim(), password = document.getElementById('password').value;
+            const users = JSON.parse(localStorage.getItem('registeredUsers')), user = users.find(u => u.email === email && u.password === password);
+            if (user) {
+                const userData = { ...user }; delete userData.password;
+                localStorage.setItem('authToken', 'auth_' + Date.now()); localStorage.setItem('userData', JSON.stringify(userData));
+                showToast('Login successful!', 'success'); setTimeout(() => location.href = 'index.html', 500);
+            } else showToast('Invalid credentials', 'error');
+        });
+
+        document.getElementById('forgotPasswordForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('resetEmail').value, np = document.getElementById('newPassword').value, cp = document.getElementById('confirmPassword').value;
+            if (np !== cp) { showToast('Passwords mismatch', 'error'); return; }
+            const users = JSON.parse(localStorage.getItem('registeredUsers')), idx = users.findIndex(u => u.email === email);
+            if (idx === -1) { showToast('Email not found', 'error'); return; }
+            users[idx].password = np; localStorage.setItem('registeredUsers', JSON.stringify(users));
+            modal.classList.remove('show'); showToast('Password updated!', 'success');
+        });
+
+        function showToast(m, t) { const c = document.getElementById('toastContainer'), el = document.createElement('div'); el.className = `toast ${t}`; el.innerHTML = `<i class="fas fa-${t==='success'?'check':'exclamation'}-circle"></i><span>${m}</span>`; c.appendChild(el); setTimeout(() => el.remove(), 3000); }
+
+        if (localStorage.getItem('authToken')) location.href = 'index.html';
+    </script>
+</body>
+</html>
